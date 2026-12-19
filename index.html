@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Myth Robot — Philosophy of Robotics, Ethics &amp; Harmonic Living</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts: Cinzel, Playfair Display, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'Playfair Display', 'Georgia', 'serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0A0C10',
+            slateDeep: '#11151C',
+            parchment: '#F4F1EA',
+            parchmentAlt: '#EAE4D6',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#E2B862',
+              dark: '#A6831F',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Theme Variables */
+    :root {
+      --bg-primary: #0A0C10;
+      --bg-secondary: #11151C;
+      --bg-card: rgba(17, 21, 28, 0.78);
+      --text-primary: #F4F1EA;
+      --text-secondary: #B8B2A6;
+      --text-muted: #7F7A70;
+      --accent: #D4AF37;
+      --accent-soft: rgba(212, 175, 55, 0.14);
+      --border-subtle: rgba(212, 175, 55, 0.22);
+      --prose-size: 1.08rem;
+      --prose-line: 1.85;
+    }
+
+    body.light-mode {
+      --bg-primary: #F4F1EA;
+      --bg-secondary: #EAE4D6;
+      --bg-card: rgba(255, 252, 245, 0.88);
+      --text-primary: #181612;
+      --text-secondary: #433E35;
+      --text-muted: #756E62;
+      --accent: #9E7B1C;
+      --accent-soft: rgba(158, 123, 28, 0.11);
+      --border-subtle: rgba(158, 123, 28, 0.26);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .theme-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .theme-text-secondary { color: var(--text-secondary); }
+    .theme-text-muted { color: var(--text-muted); }
+    .theme-accent { color: var(--accent); }
+    .theme-border { border-color: var(--border-subtle); }
+
+    /* Long-form Editorial Prose */
+    .manifesto-prose p {
+      font-size: var(--prose-size);
+      line-height: var(--prose-line);
+      color: var(--text-secondary);
+      margin-bottom: 1.35rem;
+      text-align: left;
+    }
+    .manifesto-prose p.dropcap::first-letter {
+      font-family: 'Cinzel', serif;
+      float: left;
+      font-size: 3.4rem;
+      line-height: 0.88;
+      padding-right: 0.55rem;
+      padding-top: 0.25rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Hero Video Carousel */
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.1s ease-in-out;
+      pointer-events: none;
+    }
+    .hero-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .hero-slide video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Range Slider Styling */
+    input[type="range"].gold-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: rgba(212, 175, 55, 0.25);
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #D4AF37;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+    }
+
+    /* Subtle Reveal */
+    .chapter-section {
+      scroll-margin-top: 6rem;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 9999px; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-[#A6831F] via-[#D4AF37] to-[#F4F1EA] z-50 transition-all duration-75" style="width: 0%;"></div>
+
+  <!-- ==========================================
+       STICKY EDITORIAL NAVIGATION BAR
+       ========================================== -->
+  <header class="fixed top-[3px] left-0 right-0 z-40 px-4 sm:px-8 py-3">
+    <div class="max-w-7xl mx-auto theme-card rounded-2xl px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 shadow-xl">
+
+      <!-- Brand -->
+      <a href="#hero" class="flex items-center gap-3 shrink-0">
+        <div class="w-8 h-8 rounded-full border border-[#D4AF37]/60 flex items-center justify-center bg-[#D4AF37]/10">
+          <svg class="w-4 h-4 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3v18M3 12h18"/>
+            <circle cx="12" cy="12" r="3" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-display text-sm sm:text-base tracking-[0.14em] font-semibold leading-none">NEW MYTH ROBOT</div>
+          <div class="text-[10px] tracking-[0.2em] uppercase theme-text-muted mt-0.5 hidden sm:block">Institute of Robotic Ethics</div>
+        </div>
+      </a>
+
+      <!-- Reading Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Dynamic Word Count Pill (Desktop) -->
+        <div class="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/25 text-[11px] theme-accent font-medium">
+          <span id="navWordCount">~5,000 Words</span>
+          <span class="opacity-40">•</span>
+          <span id="navReadTime">24 min read</span>
+        </div>
+
+        <!-- Font Size Adjuster -->
+        <div class="hidden sm:flex items-center rounded-xl border theme-border overflow-hidden text-xs">
+          <button onclick="adjustFontSize(-0.08)" class="px-2.5 py-1.5 hover:bg-[#D4AF37]/15 transition" title="Decrease font size">A-</button>
+          <button onclick="adjustFontSize(0.08)" class="px-2.5 py-1.5 hover:bg-[#D4AF37]/15 border-l theme-border transition" title="Increase font size">A+</button>
+        </div>
+
+        <!-- Theme Toggle (Obsidian / Warm Parchment) -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2 rounded-xl border theme-border hover:bg-[#D4AF37]/15 transition" title="Switch Reading Theme">
+          <svg id="themeIconSun" class="w-4 h-4 text-[#D4AF37]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg id="themeIconMoon" class="w-4 h-4 text-[#9E7B1C] hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <!-- Chapter Drawer Button -->
+        <button onclick="toggleTocDrawer()" class="px-3 py-1.5 rounded-xl bg-[#D4AF37] text-[#0A0C10] text-xs font-semibold tracking-wide hover:bg-[#E2B862] transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span class="hidden sm:inline">Chapters</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Table of Contents Drawer -->
+  <aside id="tocDrawer" class="fixed top-0 right-0 h-full w-80 max-w-[90vw] z-50 theme-card shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b theme-border flex items-center justify-between">
+      <div>
+        <div class="font-display text-sm tracking-[0.15em] theme-accent font-semibold">TABLE OF CONTENTS</div>
+        <div class="text-[11px] theme-text-muted mt-0.5">The New Myth Treatise</div>
+      </div>
+      <button onclick="toggleTocDrawer()" class="p-1.5 rounded-lg hover:bg-[#D4AF37]/15">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="p-4 border-b theme-border">
+      <input id="chapterSearch" type="text" placeholder="Filter chapters..." class="w-full px-3 py-2 rounded-xl bg-black/20 border theme-border text-xs focus:outline-none focus:border-[#D4AF37]" />
+    </div>
+    <nav id="tocList" class="flex-1 overflow-y-auto p-4 space-y-1 text-sm">
+      <!-- Populated by JS -->
+    </nav>
+    <div class="p-4 border-t theme-border text-[11px] theme-text-muted flex justify-between">
+      <span>New Myth Robot</span>
+      <span>© 2026</span>
+    </div>
+  </aside>
+  <div id="tocBackdrop" onclick="toggleTocDrawer()" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-40 hidden"></div>
+
+  <!-- ==========================================
+       FULL-VIEWPORT 3-SLIDE AMBIENT VIDEO HERO
+       ========================================== -->
+  <section id="hero" class="relative w-full min-h-[94vh] flex items-center justify-center overflow-hidden bg-[#0A0C10]">
+
+    <!-- Animated Canvas Fallback Layer (always breathtaking even offline or if CDN blocks video) -->
+    <canvas id="heroCanvas" class="absolute inset-0 w-full h-full opacity-80"></canvas>
+
+    <!-- Slide 1 Video: The Dawn of Synthetic Minds -->
+    <div class="hero-slide active" data-slide="0">
+      <video autoplay muted loop playsinline preload="auto" poster="">
+        <source src="https://cdn.pixabay.com/video/2020/05/25/40130-424930032_large.mp4" type="video/mp4" />
+      </video>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0A0C10] via-[#0A0C10]/65 to-[#0A0C10]/45"></div>
+    </div>
+
+    <!-- Slide 2 Video: The Sacred Boundary of Humanity -->
+    <div class="hero-slide" data-slide="1">
+      <video autoplay muted loop playsinline preload="auto" poster="">
+        <source src="https://cdn.pixabay.com/video/2019/09/12/26818-360626668_large.mp4" type="video/mp4" />
+      </video>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0A0C10] via-[#0A0C10]/65 to-[#0A0C10]/45"></div>
+    </div>
+
+    <!-- Slide 3 Video: Calm Wealth & Harmonic Living -->
+    <div class="hero-slide" data-slide="2">
+      <video autoplay muted loop playsinline preload="auto" poster="">
+        <source src="https://cdn.pixabay.com/video/2022/04/05/112948-696350680_large.mp4" type="video/mp4" />
+      </video>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0A0C10] via-[#0A0C10]/65 to-[#0A0C10]/45"></div>
+    </div>
+
+    <!-- Hero Editorial Overlay Content -->
+    <div class="relative z-20 max-w-5xl mx-auto px-6 text-center text-[#F4F1EA] pt-20 pb-24">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#D4AF37]/40 bg-black/40 backdrop-blur-md text-[11px] uppercase tracking-[0.25em] text-[#E2B862] mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse"></span>
+        <span id="slideSubtitle">Slide I of III • The Dawn of Synthetic Minds</span>
+      </div>
+
+      <h1 id="slideTitle" class="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-wide leading-[1.12] mb-6 drop-shadow-2xl">
+        The New Myth<br /><span class="text-[#D4AF37]">of the Robot</span>
+      </h1>
+
+      <p id="slideDesc" class="font-serif italic text-base sm:text-xl text-[#EAE4D6]/90 max-w-2xl mx-auto leading-relaxed mb-10">
+        A philosophical treatise on the ethics of building intelligent machines — and how humanity can live healthy, wealthy, and free from technological tension.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="#chapter-1" class="px-7 py-3.5 rounded-full bg-[#D4AF37] text-[#0A0C10] font-semibold text-sm tracking-wider uppercase hover:bg-[#E2B862] transition shadow-lg shadow-[#D4AF37]/20">
+          Begin the Treatise
+        </a>
+        <a href="#ethical-compass" class="px-7 py-3.5 rounded-full border border-[#F4F1EA]/35 bg-black/30 backdrop-blur-md text-[#F4F1EA] font-medium text-sm tracking-wider uppercase hover:border-[#D4AF37] hover:text-[#E2B862] transition">
+          The Ethical Compass
+        </a>
+      </div>
+    </div>
+
+    <!-- Video Carousel Controls Bar -->
+    <div class="absolute bottom-6 left-0 right-0 z-20 px-4 sm:px-8">
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- Attribution Badge -->
+        <div class="text-[10px] tracking-widest uppercase text-[#B8B2A6]/80 bg-black/35 px-3 py-1 rounded-full backdrop-blur-sm border border-white/10">
+          Visuals curated from Pixabay free stock archive
+        </div>
+
+        <!-- Pagination Dots & Progress -->
+        <div class="flex items-center gap-3 bg-black/45 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
+          <button onclick="prevSlide()" class="text-[#F4F1EA]/70 hover:text-[#D4AF37] transition" aria-label="Previous slide">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="goToSlide(0)" class="slide-dot w-7 h-1.5 rounded-full bg-[#D4AF37] transition-all"></button>
+            <button onclick="goToSlide(1)" class="slide-dot w-2.5 h-1.5 rounded-full bg-white/35 transition-all"></button>
+            <button onclick="goToSlide(2)" class="slide-dot w-2.5 h-1.5 rounded-full bg-white/35 transition-all"></button>
+          </div>
+          <button onclick="nextSlide()" class="text-[#F4F1EA]/70 hover:text-[#D4AF37] transition" aria-label="Next slide">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <div class="h-3 w-[1px] bg-white/20 mx-0.5"></div>
+          <button id="playPauseBtn" onclick="toggleAutoPlay()" class="text-[11px] uppercase tracking-wider text-[#E2B862] hover:text-white font-medium">
+            Pause
+          </button>
+          <button id="muteBtn" onclick="toggleMute()" class="text-[#F4F1EA]/70 hover:text-[#D4AF37]" title="Toggle Mute">
+            <svg id="muteIcon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TREATISE METRICS BANNER
+       ========================================== -->
+  <section class="max-w-4xl mx-auto px-6 -mt-8 relative z-20 mb-14">
+    <div class="theme-card rounded-2xl p-5 sm:p-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center shadow-2xl">
+      <div>
+        <div class="font-display text-xl sm:text-2xl theme-accent font-semibold" id="statChapters">10</div>
+        <div class="text-[11px] uppercase tracking-widest theme-text-muted mt-0.5">Chapters</div>
+      </div>
+      <div>
+        <div class="font-display text-xl sm:text-2xl theme-accent font-semibold" id="statWords">~5,000</div>
+        <div class="text-[11px] uppercase tracking-widest theme-text-muted mt-0.5">Total Words</div>
+      </div>
+      <div>
+        <div class="font-display text-xl sm:text-2xl theme-accent font-semibold" id="statReadTime">24 min</div>
+        <div class="text-[11px] uppercase tracking-widest theme-text-muted mt-0.5">Read Time</div>
+      </div>
+      <div>
+        <div class="font-display text-xl sm:text-2xl theme-accent font-semibold">24</div>
+        <div class="text-[11px] uppercase tracking-widest theme-text-muted mt-0.5">Daily Codes</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       MAIN LONG-FORM PHILOSOPHICAL TREATISE
+       ========================================== -->
+  <main id="manifestoContent" class="max-w-3xl mx-auto px-5 sm:px-8 manifesto-prose pb-24 space-y-20">
+
+    <!-- CHAPTER I -->
+    <article id="chapter-1" class="chapter-section" data-title="Chapter I: The New Myth">
+      <div class="mb-6 border-b theme-border pb-4">
+        <div class="text-xs uppercase tracking-[0.25em] theme-accent mb-2">Chapter I</div>
+        <h2 class="font-display text-2xl sm:text-4xl font-semibold leading-tight">The New Myth — Why Humanity Needs a Story for the Age of Silicon</h2>
+      </div>
+      <p class="dropcap">Every great transformation in human history has arrived twice: first as a tool of iron, fire, or wire, and second as a myth that teaches the human soul how to live alongside that tool without being consumed by it. When our ancestors first tamed flame, they did not merely draft instructions for stacking dry wood; they told stories of Prometheus, of sacred hearths, and of the boundary between warmth and destruction. When we built the printing press, the compass, and the steam engine, we surrounded them with philosophies of citizenship, dignity, and stewardship. Today, as silicon learns to reason and steel learns to walk, we stand inside the greatest technological threshold our species has ever crossed — yet we are dangerously poor in myth.</p>
+      <p>In the absence of a wise myth, two destructive extremes rush to fill the silence. The first is blind techno-worship: the naive belief that every algorithm is automatically progress, that every faster machine is automatically a happier human, and that convenience is the highest good of existence. The second extreme is paralyzing fear: the belief that humanity is obsolete, that robots are destined to erase our meaning, and that our only future is anxiety, irrelevance, and tension. Both extremes steal our peace. Both extremes forget a foundational truth: machines do not invent our values; we do.</p>
+      <p>The philosophy of <strong>New Myth Robot</strong> exists to author a third way — a calm, sovereign, ethical, and deeply human story for the century of robotics and artificial intelligence. In this new myth, the robot is neither a god to be worshipped nor a monster to be feared. It is a mirror and an instrument. It reflects the wisdom or foolishness of its creators, and it takes upon its tireless shoulders the heaviest burdens of material survival so that the living human being may return to health, wealth, contemplation, creativity, and love.</p>
+      <p>To live well in this era, we must decide deliberately what kind of ancestors we wish to be. The engineers writing control loops today, the parents raising children beside conversational machines tomorrow, and the citizens voting on automation policy next decade are all co-authors of the New Myth. If we anchor our story in biological health, shared economic dignity, and mental stillness, then the age of robotics will become humanity’s golden renaissance rather than its quiet exhaustion.</p>
+
+      <blockquote class="my-8 p-6 rounded-2xl border-l-4 border-[#D4AF37] bg-[#D4AF37]/8 relative">
+        <p class="!font-serif !italic !text-lg sm:!text-xl !mb-3">“A civilization that builds tireless machines without building calmer minds has only invented a faster way to be tired.”</p>
+        <div class="flex items-center justify-between text-xs theme-text-muted">
+          <span>— The New Myth Robot Codex, I.4</span>
+          <button onclick="copyQuote(this)" data-quote="A civilization that builds tireless machines without building calmer minds has only invented a faster way to be tired." class="px-2.5 py-1 rounded-lg border theme-border hover:bg-[#D4AF37]/20 theme-accent transition">Copy Quote</button>
+        </div>
+      </blockquote>
+    </article>
+
+    <!-- CHAPTER II -->
+    <article id="chapter-2" class="chapter-section" data-title="Chapter II: The Anatomy of a Machine">
+      <div class="mb-6 border-b theme-border pb-4">
+        <div class="text-xs uppercase tracking-[0.25em] theme-accent mb-2">Chapter II</div>
+        <h2 class="font-display text-2xl sm:text-4xl font-semibold leading-tight">The Anatomy of a Machine — Understanding Robotics Without Mysticism</h2>
+      </div>
+      <p class="dropcap">Fear thrives in fog. The surest way to dissolve technological tension is to look clearly at what a robot actually is. Stripped of cinematic dramatics, a robot is a disciplined marriage of three earthly elements: perception, computation, and actuation. Sensors gather measurements of light, pressure, temperature, and distance. Software transforms those measurements into mathematical predictions and control decisions. Actuators — motors, hydraulics, gears, and soft polymers — convert electricity into physical motion.</p>
+      <p>Notice what is missing from that anatomy. A robot possesses no hunger that aches for warm bread. It holds no memory of a mother’s voice. It does not stand beneath a midnight sky and tremble with gratitude for being alive. Even when an artificial intelligence speaks in eloquent paragraphs or a humanoid frame balances gracefully on uneven stone, it is executing optimization across symbols and vectors. It simulates fluency; it does not feel tenderness. It calculates utility; it does not possess a conscience.</p>
+      <p>Understanding this distinction liberates us from two unnecessary anxieties. First, it frees us from attributing false moral authority to machines. When an algorithm recommends a purchase, a career, or a belief, it is not delivering divine prophecy; it is echoing statistical patterns harvested from yesterday’s data. Second, it frees us to appreciate robots properly as magnificent craft. Just as a violin extends the expressive range of human fingers without replacing the musician’s heart, a well-designed robot extends the reach of human care, precision, and safety without replacing the human spirit.</p>
+    </article>
+
+    <!-- CHAPTER III -->
+    <article id="chapter-3" class="chapter-section" data-title="Chapter III: The Ethics of Creation (Do Pillars)">
+      <div class="mb-6 border-b theme-border pb-4">
+        <div class="text-xs uppercase tracking-[0.25em] theme-accent mb-2">Chapter III</div>
+        <h2 class="font-display text-2xl sm:text-4xl font-semibold leading-tight">The Ethics of Creation — What We Should Build (The “Do” Pillars)</h2>
+      </div>
+      <p class="dropcap">Ethics is not merely a fence erected to stop disaster; it is a compass pointing toward beauty, usefulness, and peace. When we ask what we <em>should</em> build in the field of robotics and artificial intelligence, the New Myth offers five affirmative pillars. Every machine we bring into the world should pass gracefully through at least one of these gates.</p>
+      <p><strong>First: Build for Liberation from Hazard and Drudgery.</strong> The noblest robots descend into collapsed mines, inspect toxic pipelines, clear unexploded ordnance, extinguish wildfires, and lift heavy loads that would otherwise fracture human spines. Wherever work destroys the living body through repetition, heat, poison, or crushing weight, automation is not a threat — it is an act of mercy.</p>
+      <p><strong>Second: Build for Radical Accessibility and Healing.</strong> Exoskeletons that restore walking, surgical arms that steady a physician’s hand to the micron, smart prosthetics responsive to subtle muscle signals, and patient bedside assistants that preserve the dignity of the elderly represent the highest poetry of engineering. When robotics gives a human being back their autonomy, technology fulfills its purest promise.</p>
+      <p><strong>Third: Build for Transparency and Honest Identity.</strong> Every automated system should wear its nature plainly. Users deserve to know when they are speaking to software, what data a home robot records, why a decision was suggested, and where the physical off-switch resides. Honesty in machine design builds trust, and trust is the quiet oxygen of a stress-free society.</p>
+      <p><strong>Fourth: Build for Repairability and Ecological Harmony.</strong> A wealthy civilization does not drown its own oceans in discarded circuit boards. We should design modular robots whose batteries, sensors, and shells can be repaired, recycled, and upgraded for decades — powered by clean solar, wind, and storage grids that leave the earth greener than we found it.</p>
+      <p><strong>Fifth: Build to Give Humans Back Their Time.</strong> The ultimate metric of a successful robot is not how many hours it keeps us staring at dashboards, but how many unhurried hours it returns to us for sleep, family meals, gardening, study, friendship, and quiet reflection.</p>
+    </article>
+
+    <!-- CHAPTER IV -->
+    <article id="chapter-4" class="chapter-section" data-title="Chapter IV: The Forbidden Lines (Can't / Don't)">
+      <div class="mb-6 border-b theme-border pb-4">
+        <div class="text-xs uppercase tracking-[0.25em] theme-accent mb-2">Chapter IV</div>
+        <h2 class="font-display text-2xl sm:text-4xl font-semibold leading-tight">The Forbidden Lines — What We Must Never Build (The “Can’t / Don’t” Covenant)</h2>
+      </div>
+      <p class="dropcap">Wisdom is revealed as clearly by what we refuse to do as by what we accomplish. Just because an engineer <em>can</em> assemble a system does not mean a healthy society <em>should</em> permit it. The New Myth establishes solemn forbidden lines — boundaries we must never cross in pursuit of profit, speed, or dominance.</p>
+      <p>We <strong>must not</strong> build fully autonomous lethal weapons that choose and end human lives without meaningful human accountability. Outsourcing life-and-death judgment to probabilistic code degrades the sanctity of human existence and turns war into a frictionless industrial glitch.</p>
+      <p>We <strong>must not</strong> engineer manipulative emotional companions designed to exploit loneliness, addiction, or vulnerability for recurring subscriptions. A machine may assist with reminders, learning, or conversation, but it must never pretend to be a soul mate or actively sever a person from real human community.</p>
+      <p>We <strong>must not</strong> deploy pervasive, covert surveillance robotics in homes, schools, or neighborhoods that strip citizens of privacy and turn daily life into an anxious performance. A human mind that feels perpetually watched can never truly rest, never truly experiment, and never truly be free.</p>
+      <p>We <strong>must not</strong> create opaque “black box” decision engines for justice, medicine, or livelihoods where no human can explain why a door was slammed shut. Every consequential algorithmic verdict must carry a clear appeal path leading to a compassionate, accountable human being.</p>
+    </article>
+
+    <!-- INTERACTIVE ETHICAL COMPASS -->
+    <section id="ethical-compass" class="chapter-section my-12" data-title="Interactive: The Ethical Compass">
+      <div class="theme-card rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <div class="text-center mb-8">
+          <div class="text-xs uppercase tracking-[0.25em] theme-accent mb-2">The Ethical Compass</div>
+          <h3 class="font-display text-2xl sm:text-3xl font-semibold">What We Should Do vs. What We Must Never Do</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- DO Column -->
+          <div class="rounded-2xl p-5 bg-emerald-500/5 border border-emerald-500/25">
+            <h4 class="font-display text-lg text-emerald-400 mb-4 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              What We Should Do
+            </h4>
+            <ul class="space-y-3 text-sm theme-text-secondary">
+              <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Automate dangerous, toxic, and body-breaking physical labor.</span></li>
+              <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Keep clear physical kill-switches and local privacy controls.</span></li>
+              <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Design modular, repairable, clean-energy hardware.</span></li>
+              <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Distribute productivity gains so families live with dignity.</span></li>
+              <li class="flex gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Preserve human accountability in law, health, and education.</span></li>
+            </ul>
+          </div>
+          <!-- CAN'T / DON'T Column -->
+          <div class="rounded-2xl p-5 bg-rose-500/5 border border-rose-500/25">
+            <h4 class="font-display text-lg text-rose-400 mb-4 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+              What We Can't / Never Do
+            </h4>
+            <ul class="space-y-3 text-sm theme-text-secondary">
+              <li class="flex gap-2.5"><span class="text-rose-400 font-bold">✕</span><span>Deploy autonomous lethal weapons without human judgment.</span></li>
+              <li class="flex gap-2.5"><span class="text-rose-400 font-bold">✕</span><span>Exploit human loneliness with addictive deceptive AI companions.</span></li>
+              <li class="flex gap-2.5"><span class="text-rose-400 font-bold">✕</span><span>Normalise constant covert surveillance inside private homes.</span></li>
+              <li class="flex gap-2.5"><span class="text-rose-400 font-bold">✕</span><span>Use unexplainable black-box AI to deny rights or livelihoods.</span></li>
+              <li class="flex gap-2.5"><span class="text-rose-400 font-bold">✕</span><span>Replace real sunlight, sleep, touch, and community with screens.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER V -->
+    <article id="chapter-5" class="chapter-section" data-title="Chapter V: Health of the Living Body">
+      <div class="mb-6 border-b theme-border pb-4">
+        <div class="text-xs uppercase tracking-[0.25em] theme-accent mb-2">Chapter V</div>
+        <h2 class="font-display text-2xl sm:text-4xl font-semibold leading-tight">Health of the Living Body — Protecting Sleep, Movement, and Biology in an Automated World</h2>
+      </div>
+      <p class="dropcap">We are not brains riding inside meat; we are living, breathing ecosystems shaped by millions of years of sunlight, walking, deep sleep, shared meals, and seasonal rhythm. The subtle trap of an automated world is physical atrophy disguised as comfort. If a robot brings every meal, an elevator removes every stair, and a screen replaces every walk through the trees, the human body quietly grows inflamed, weak, and restless.</p>
+      <p>The New Myth teaches a sacred inversion: <strong>let machines carry the burdens that injure us, while we joyfully reclaim the effort that strengthens us.</strong> Carry no toxic waste — let the robot do that. But climb the hill at dawn with your own legs. Cook real food with your own hands when you wish to taste joy. Stretch your spine, breathe deeply beneath open skies, and protect eight quiet hours of dark, screen-free sleep as if your sanity depends on it — because it does.</p>
+      <p>True wealth begins with a steady heartbeat, clear lungs, sharp eyes, and an uncluttered nervous system. No smart watch can substitute for listening to your own body. In the age of intelligent machines, the healthiest humans will be those who treat their biology not as an outdated hardware problem to be ignored, but as the irreplaceable temple in which all joy is actually felt.</p>
+    </article>
+
+    <!-- CHAPTER VI -->
+    <article id="chapter-6" class="chapter-section" data-title="Chapter VI: Wealth Without Slavery">
+      <div class="mb-6 border-b theme-border pb-4">
+        <div class="text-xs uppercase tracking-[0.25em] theme-accent mb-2">Chapter VI</div>
+        <h2 class="font-display text-2xl sm:text-4xl font-semibold leading-tight">Wealth Without Slavery — Economic Dignity, Ownership, and Shared Abundance</h2>
+      </div>
+      <p class="dropcap">For centuries, human wealth was tied tightly to hours of exhausted labor. When machines become capable of multiplying productive output tenfold or a hundredfold, humanity faces a historic fork in the road. Down one path lies extreme concentration: a handful of automated empires capturing all abundance while billions feel anxious and insecure. Down the other path lies the New Myth of shared prosperity, where automation lowers the cost of essentials — clean energy, housing, healthcare, education, and nutritious food — so dramatically that ordinary families breathe freely.</p>
+      <p>On the personal level, economic dignity in the AI era rests on three pillars: <strong>adaptable skill, real ownership, and modest desires.</strong> Learn to direct AI and robotics rather than competing blindly with raw mechanical speed. Cultivate human skills that appreciate in value as software becomes cheap: judgment, taste, craftsmanship, empathy, trust-building, and ethical leadership. Whenever possible, own assets that compound calmly over time — productive skills, creative equity, community land, and clean investments — rather than trapping yourself in fragile consumer debt.</p>
+      <p>Remember also the ancient definition of wealth: enough to live well, with margin to be generous, and time to enjoy what you have. If automation doubles your income while tripling your anxiety, you have grown poorer. Real wealth feels like a quiet morning with zero panic about the month ahead.</p>
+    </article>
+
+    <!-- CHAPTER VII -->
+    <article id="chapter-7" class="chapter-section" data-title="Chapter VII: The Zero-Tension Mind">
+      <div class="mb-6 border-b theme-border pb-4">
+        <div class="text-xs uppercase tracking-[0.25em] theme-accent mb-2">Chapter VII</div>
+        <h2 class="font-display text-2xl sm:text-4xl font-semibold leading-tight">The Zero-Tension Mind — Ending Technological Anxiety and Digital Exhaustion</h2>
+      </div>
+      <p class="dropcap">The greatest epidemic of the twenty-first century is not a lack of information; it is chronic nervous-system overload. Every notification, every breaking headline about “the end of jobs,” every endless scroll engineered to hijack dopamine tells the ancient amygdala inside your skull that danger is always seconds away. Even when you are sitting safely in a warm room, your mind behaves as though it is fleeing a predator.</p>
+      <p>To walk calmly through the age of robotics, practice <strong>intentional stillness</strong>. Establish sacred offline hours every single day — the first hour after waking and the last hour before sleep. Do not let an algorithm feed you outrage before your eyes have met daylight. Replace compulsive news consumption with deep weekly reading, single-task creation, and honest conversation. When a wave of technological uncertainty rises, ask yourself two grounding questions: <em>Is this a problem I can act upon constructively today?</em> If yes, take one small calm step. If no, set it down and return to your breath.</p>
+
+      <blockquote class="my-8 p-6 rounded-2xl border-l-4 border-[#D4AF37] bg-[#D4AF37]/8 relative">
+        <p class="!font-serif !italic !text-lg sm:!text-xl !mb-3">“Peace of mind is not bought by outrunning the machine. It is claimed the moment you remember you are allowed to move at the speed of a human soul.”</p>
+        <div class="flex items-center justify-between text-xs theme-text-muted">
+          <span>— The New Myth Robot Codex, VII.9</span>
+          <button onclick="copyQuote(this)" data-quote="Peace of mind is not bought by outrunning the machine. It is claimed the moment you remember you are allowed to move at the speed of a human soul." class="px-2.5 py-1 rounded-lg border theme-border hover:bg-[#D4AF37]/20 theme-accent transition">Copy Quote</button>
+        </div>
+      </blockquote>
+    </article>
+
+    <!-- INTERACTIVE HARMONY SELF-CHECK WIDGET -->
+    <section id="harmony-widget" class="chapter-section my-12" data-title="Interactive: Stress-Free Balance Check">
+      <div class="theme-card rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <div class="text-center mb-6">
+          <div class="text-xs uppercase tracking-[0.25em] theme-accent mb-2">Personal Diagnostic</div>
+          <h3 class="font-display text-2xl sm:text-3xl font-semibold">Stress-Free Human Balance Check</h3>
+          <p class="text-sm theme-text-muted mt-1">Slide each pillar to reflect your week and receive a New Myth reflection.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-2">
+              <span>Physical Vitality</span>
+              <span id="valHealth" class="theme-accent font-semibold">75%</span>
+            </div>
+            <input id="sliderHealth" type="range" min="0" max="100" value="75" class="gold-slider" oninput="updateHarmony()" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-2">
+              <span>Wealth Sovereignty</span>
+              <span id="valWealth" class="theme-accent font-semibold">65%</span>
+            </div>
+            <input id="sliderWealth" type="range" min="0" max="100" value="65" class="gold-slider" oninput="updateHarmony()" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-2">
+              <span>Mental Calm</span>
+              <span id="valCalm" class="theme-accent font-semibold">70%</span>
+            </div>
+            <input id="sliderCalm" type="range" min="0" max="100" value="70" class="gold-slider" oninput="updateHarmony()" />
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-5 bg-[#D4AF37]/10 border border-[#D4AF37]/25 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-center sm:text-left">
+            <div class="text-[11px] uppercase tracking-widest theme-accent">Your Harmony Score</div>
+            <div id="harmonyScore" class="font-display text-3xl font-bold mt-0.5">70 / 100</div>
+          </div>
+          <p id="harmonyReflection" class="!mb-0 !text-sm sm:text-right max-w-md italic font-serif">
+            You walk in steady balance. Protect your quiet mornings and continue trading digital noise for living presence.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER VIII -->
+    <article id="chapter-8" class="chapter-section" data-title="Chapter VIII: Relationships & Empathy">
+      <div class="mb-6 border-b theme-border pb-4">
+        <div class="text-xs uppercase tracking-[0.25em] theme-accent mb-2">Chapter VIII</div>
+        <h2 class="font-display text-2xl sm:text-4xl font-semibold leading-tight">Relationships, Empathy, and the Irreplaceable Human Heart</h2>
+      </div>
+      <p class="dropcap">As machines grow more fluent, the rarest luxury in the world becomes unhurried human presence. To sit across a table from a friend without glancing at a glowing rectangle, to hold a crying child, to forgive an aging parent, to laugh with neighbors under evening lanterns — these acts carry a frequency of soul that no neural network can ever truly replicate, precisely because real love involves vulnerability, shared mortality, and mutual choice.</p>
+      <p>Use robots to clear away administrative friction so that you have <em>more</em> unhurried time for the people you love, never less. Let an AI summarize your receipts; never let it write the apology you owe your spouse or the encouragement you owe your daughter. In the New Myth, technology handles the logistics so humanity can handle the love.</p>
+    </article>
+
+    <!-- CHAPTER IX -->
+    <article id="chapter-9" class="chapter-section" data-title="Chapter IX: Governance of the New Myth">
+      <div class="mb-6 border-b theme-border pb-4">
+        <div class="text-xs uppercase tracking-[0.25em] theme-accent mb-2">Chapter IX</div>
+        <h2 class="font-display text-2xl sm:text-4xl font-semibold leading-tight">Governance of the New Myth — Families, Communities, and Lawmakers</h2>
+      </div>
+      <p class="dropcap">Good ethics cannot rest solely on the private conscience of a few billionaire laboratories. A healthy, wealthy, low-tension civilization requires layered stewardship across three concentric rings: the family table, the local community, and the democratic law.</p>
+      <p>Inside the <strong>family</strong>, parents teach children to be creators and questioners rather than passive consumers of feeds. Inside the <strong>community</strong>, schools, libraries, and maker-spaces offer hands-on robotics literacy alongside philosophy, art, music, and outdoor sport. And at the level of <strong>law</strong>, wise citizens demand independent safety audits before high-risk autonomous deployments, strong personal data ownership rights, clear liability rules when automated systems cause harm, and fair economic frameworks that ensure technological abundance lifts every neighborhood rather than stranding it.</p>
+    </article>
+
+    <!-- CHAPTER X -->
+    <article id="chapter-10" class="chapter-section" data-title="Chapter X: The 24 Daily Principles">
+      <div class="mb-6 border-b theme-border pb-4">
+        <div class="text-xs uppercase tracking-[0.25em] theme-accent mb-2">Chapter X</div>
+        <h2 class="font-display text-2xl sm:text-4xl font-semibold leading-tight">The Daily Code of the New Human — 24 Practical Principles to Live By</h2>
+      </div>
+      <p class="dropcap">Philosophy becomes real only when it touches ordinary Tuesday mornings. Below are twenty-four concise vows for living with dignity, health, calm wealth, and clear ethics in the era of intelligent machines.</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 my-8 not-prose">
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">01.</span>Greet daylight before you greet a screen.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">02.</span>Never confuse mechanical speed with human wisdom.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">03.</span>Let robots handle danger; let humans handle love.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">04.</span>Protect eight quiet hours of dark, restorative sleep.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">05.</span>Walk beneath open sky every single day.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">06.</span>Always know where the off-switch lives.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">07.</span>Spend less than you earn; own time before luxuries.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">08.</span>Learn continuously, but verify what AI claims.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">09.</span>Refuse systems built to monetize your outrage.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">10.</span>Eat real food slowly, away from glowing feeds.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">11.</span>Speak honestly to humans; use tools transparently.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">12.</span>Keep private family moments unrecorded and sacred.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">13.</span>Build skills of judgment, taste, and empathy.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">14.</span>Favor repairable craft over disposable hype.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">15.</span>Never outsource your conscience to an algorithm.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">16.</span>Practice one hour of deep, single-task focus daily.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">17.</span>Honor real friends with your undivided presence.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">18.</span>Support clean energy and living ecosystems.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">19.</span>Measure progress by peace, not by notifications.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">20.</span>Teach children both coding and compassion.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">21.</span>Rest without guilt when your work is done.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">22.</span>Question hype gently; welcome real usefulness.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">23.</span>Leave room each week for wonder, art, and silence.</div>
+        <div class="theme-card rounded-xl p-4 text-sm"><span class="theme-accent font-display font-semibold mr-2">24.</span>Remember: the future is a garden we tend together.</div>
+      </div>
+
+      <p class="font-serif italic text-center pt-6 border-t theme-border">May your machines be wise, your body strong, your wealth quiet, and your mind utterly free from tension.</p>
+    </article>
+
+  </main>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer class="border-t theme-border py-14 px-6">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="text-center md:text-left">
+        <div class="font-display text-lg tracking-[0.16em] theme-accent font-semibold">NEW MYTH ROBOT</div>
+        <p class="text-xs theme-text-muted mt-1.5 max-w-sm">A futuristic philosophy institute dedicated to robotics ethics, human vitality, shared wealth, and calm living.</p>
+      </div>
+
+      <!-- Newsletter Mock -->
+      <form onsubmit="handleSubscribe(event)" class="flex items-center gap-2 w-full max-w-sm">
+        <input id="newsletterEmail" type="email" required placeholder="Receive seasonal essays..." class="flex-1 px-4 py-2.5 rounded-full bg-black/15 border theme-border text-xs focus:outline-none focus:border-[#D4AF37]" />
+        <button type="submit" class="px-5 py-2.5 rounded-full bg-[#D4AF37] text-[#0A0C10] text-xs font-semibold hover:bg-[#E2B862] transition shrink-0">Join</button>
+      </form>
+    </div>
+    <div class="max-w-5xl mx-auto mt-10 pt-6 border-t theme-border flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] theme-text-muted">
+      <span>New Myth Robot © 2026 • All rights reserved.</span>
+      <a href="#hero" class="hover:text-[#D4AF37] transition">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl theme-card text-xs font-medium shadow-2xl hidden"></div>
+
+  <!-- ==========================================
+       INTERACTIVE SCRIPTS
+       ========================================== -->
+  <script>
+    // === 1. HERO VIDEO CAROUSEL ===
+    const SLIDES = [
+      {
+        subtitle: "Slide I of III • The Dawn of Synthetic Minds",
+        title: `The New Myth<br /><span class="text-[#D4AF37]">of the Robot</span>`,
+        desc: "A philosophical treatise on the ethics of building intelligent machines — and how humanity can live healthy, wealthy, and free from technological tension."
+      },
+      {
+        subtitle: "Slide II of III • The Sacred Boundary of Humanity",
+        title: `Ethics Before<br /><span class="text-[#D4AF37]">Automation</span>`,
+        desc: "Discover what we should build to heal and liberate the body — and the forbidden lines we must never cross to protect human dignity."
+      },
+      {
+        subtitle: "Slide III of III • Calm Wealth & Harmonic Living",
+        title: `Healthy, Wealthy<br /><span class="text-[#D4AF37]">&amp; Tension-Free</span>`,
+        desc: "Claim economic sovereignty, restorative sleep, and a quiet nervous system in an age of tireless silicon."
+      }
+    ];
+
+    let currentSlide = 0;
+    let isAutoPlaying = true;
+    let isMuted = true;
+    let slideTimer = null;
+
+    function goToSlide(idx) {
+      currentSlide = (idx + SLIDES.length) % SLIDES.length;
+      document.querySelectorAll('.hero-slide').forEach((el, i) => {
+        el.classList.toggle('active', i === currentSlide);
+      });
+      document.querySelectorAll('.slide-dot').forEach((dot, i) => {
+        dot.className = i === currentSlide
+          ? 'slide-dot w-7 h-1.5 rounded-full bg-[#D4AF37] transition-all'
+          : 'slide-dot w-2.5 h-1.5 rounded-full bg-white/35 transition-all';
+      });
+      document.getElementById('slideSubtitle').textContent = SLIDES[currentSlide].subtitle;
+      document.getElementById('slideTitle').innerHTML = SLIDES[currentSlide].title;
+      document.getElementById('slideDesc').textContent = SLIDES[currentSlide].desc;
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+
+    function startAutoPlay() {
+      clearInterval(slideTimer);
+      if (isAutoPlaying) slideTimer = setInterval(nextSlide, 7500);
+    }
+
+    function toggleAutoPlay() {
+      isAutoPlaying = !isAutoPlaying;
+      document.getElementById('playPauseBtn').textContent = isAutoPlaying ? 'Pause' : 'Play';
+      startAutoPlay();
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.querySelectorAll('.hero-slide video').forEach(v => v.muted = isMuted);
+      showToast(isMuted ? 'Ambient video audio muted' : 'Ambient video audio unmuted');
+    }
+
+    // === 2. ANIMATED FALLBACK CANVAS (Golden Neural Horizon) ===
+    (function initHeroCanvas() {
+      const canvas = document.getElementById('heroCanvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, particles = [];
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < 45; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.8 + 0.6,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: (Math.random() - 0.5) * 0.25
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const grad = ctx.createRadialGradient(w * 0.5, h * 0.45, 20, w * 0.5, h * 0.5, Math.max(w, h) * 0.7);
+        grad.addColorStop(0, 'rgba(212, 175, 55, 0.14)');
+        grad.addColorStop(1, 'rgba(10, 12, 16, 0.95)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        particles.forEach((p, i) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(226, 184, 98, 0.55)';
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(212, 175, 55, ${0.12 * (1 - dist / 130)})`;
+              ctx.stroke();
+            }
+          }
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    // === 3. THEME & FONT SIZE CONTROLS ===
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle('light-mode');
+      document.getElementById('themeIconSun').classList.toggle('hidden', isLight);
+      document.getElementById('themeIconMoon').classList.toggle('hidden', !isLight);
+    }
+
+    let currentFontSize = 1.08;
+    function adjustFontSize(delta) {
+      currentFontSize = Math.min(1.42, Math.max(0.92, currentFontSize + delta));
+      document.documentElement.style.setProperty('--prose-size', `${currentFontSize}rem`);
+    }
+
+    // === 4. SCROLL PROGRESS BAR ===
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById('scrollProgress').style.width = `${pct}%`;
+    });
+
+    // === 5. TOC DRAWER & CHAPTER FILTER ===
+    function toggleTocDrawer() {
+      const drawer = document.getElementById('tocDrawer');
+      const backdrop = document.getElementById('tocBackdrop');
+      const isClosed = drawer.classList.contains('translate-x-full');
+      drawer.classList.toggle('translate-x-full', !isClosed);
+      backdrop.classList.toggle('hidden', !isClosed);
+    }
+
+    function buildToc(filter = '') {
+      const list = document.getElementById('tocList');
+      const sections = Array.from(document.querySelectorAll('.chapter-section'));
+      const q = filter.trim().toLowerCase();
+      list.innerHTML = sections
+        .filter(s => !q || (s.dataset.title || '').toLowerCase().includes(q))
+        .map(s => `
+          <a href="#${s.id}" onclick="toggleTocDrawer()" class="block px-3 py-2 rounded-xl hover:bg-[#D4AF37]/15 theme-text-secondary hover:theme-accent transition">
+            ${s.dataset.title}
+          </a>
+        `).join('');
+    }
+    document.getElementById('chapterSearch').addEventListener('input', (e) => buildToc(e.target.value));
+
+    // === 6. DYNAMIC WORD COUNT & READ TIME ===
+    function updateWordStats() {
+      const text = document.getElementById('manifestoContent').innerText || '';
+      const words = text.trim().split(/\s+/).filter(Boolean).length;
+      const mins = Math.max(1, Math.round(words / 210));
+      document.getElementById('navWordCount').textContent = `${words.toLocaleString()} Words`;
+      document.getElementById('navReadTime').textContent = `${mins} min read`;
+      document.getElementById('statWords').textContent = words.toLocaleString();
+      document.getElementById('statReadTime').textContent = `${mins} min`;
+    }
+
+    // === 7. HARMONY SELF-CHECK WIDGET ===
+    function updateHarmony() {
+      const h = parseInt(document.getElementById('sliderHealth').value, 10);
+      const w = parseInt(document.getElementById('sliderWealth').value, 10);
+      const c = parseInt(document.getElementById('sliderCalm').value, 10);
+      document.getElementById('valHealth').textContent = `${h}%`;
+      document.getElementById('valWealth').textContent = `${w}%`;
+      document.getElementById('valCalm').textContent = `${c}%`;
+      const avg = Math.round((h + w + c) / 3);
+      document.getElementById('harmonyScore').textContent = `${avg} / 100`;
+
+      const ref = document.getElementById('harmonyReflection');
+      if (avg >= 80) {
+        ref.textContent = 'Harmonic Mastery: You live as an author of the New Myth — grounded, sovereign, and calm.';
+      } else if (avg >= 55) {
+        ref.textContent = 'Steady Balance: Protect your quiet mornings and continue trading digital noise for living presence.';
+      } else {
+        ref.textContent = 'Time to Pause: Step away from screens tonight, reclaim your sleep, and simplify one burden this week.';
+      }
+    }
+
+    // === 8. QUOTE COPY & NEWSLETTER ===
+    function copyQuote(btn) {
+      const text = btn.dataset.quote;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Quote copied to clipboard.');
+      } catch (e) {
+        showToast('Unable to copy quote.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function handleSubscribe(e) {
+      e.preventDefault();
+      document.getElementById('newsletterEmail').value = '';
+      showToast('Welcome to New Myth Robot. Your first essay arrives next season.');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // Boot
+    startAutoPlay();
+    buildToc();
+    updateWordStats();
+    updateHarmony();
+  </script>
+</body>
+</html>
